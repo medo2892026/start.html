@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>انتي الي ف القلب والباقي ابن كلب</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+:root {
+  --bg:#10080d;
+  --card:#21121c;
+  --pink:#ff789f;
+  --red:#9f244d;
+  --text:#fff0f5;
+  --muted:#c5aab7;
+}
+
+*{box-sizing:border-box;scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+button,input{font-family:inherit}
+
+button{
+  border:0;
+  cursor:pointer;
+  transition:.25s;
+}
+
+button:hover{transform:translateY(-3px)}
+a{color:inherit;text-decoration:none}
+section{padding:75px 7%;scroll-margin-top:75px}
+.container{max-width:1100px;margin:auto}
+h1,h2,h3{margin-top:0}
+h2{text-align:center;font-size:30px;margin-bottom:12px}
+.sub{text-align:center;color:var(--muted);margin-bottom:35px}
+.pink{color:var(--pink)}
+
+.btn{
+  padding:12px 24px;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ff789f,#a52b56);
+  color:white;
+  font-weight:bold;
+  box-shadow:0 7px 25px #ff789f30;
+}
+
+.btn.secondary{
+  background:#ffffff12;
+  border:1px solid #ffffff25;
+}
+
+nav{
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:13px 6%;
+  background:#10080de8;
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #ffffff12;
+}
+
+.logo{font-weight:800;color:var(--pink);font-size:19px}
+nav a{font-size:13px;color:#e8cbd8}
+.navlinks{display:flex;gap:17px;flex-wrap:wrap}
+
+.hero{
+  min-height:85vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:35px 20px;
+  background:radial-gradient(ellipse at center,#64233d55,transparent 65%);
+}
+
+.hero h1{font-size:clamp(35px,8vw,68px);line-height:1.5}
+.hero p{color:#e2bfce;font-size:17px}
+.heart{font-size:60px;animation:pulse 1.5s infinite}
+
+@keyframes pulse{
+  50%{transform:scale(1.2)}
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:18px;
+}
+
+.card{
+  background:linear-gradient(145deg,#2b1724,#1b1018);
+  border:1px solid #ffffff12;
+  border-radius:22px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 12px 30px #0003;
+}
+
+.card .emoji{font-size:37px}
+.card h3{margin:12px 0 5px}
+.card p{color:var(--muted);font-size:14px}
+.card button{margin-top:12px}
+
+.panel{
+  background:var(--card);
+  border:1px solid #ffffff16;
+  border-radius:24px;
+  padding:25px;
+  max-width:750px;
+  margin:auto;
+  text-align:center;
+}
+
+.counter{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin:25px 0;
+}
+
+.time{
+  background:#ffffff0b;
+  border:1px solid #ffffff13;
+  border-radius:16px;
+  padding:15px 5px;
+}
+
+.time strong{
+  display:block;
+  font-size:clamp(23px,5vw,36px);
+  color:var(--pink);
+}
+
+.time span{font-size:12px;color:var(--muted)}
+
+input[type="datetime-local"],
+input[type="text"],
+input[type="file"]{
+  background:#120b10;
+  color:white;
+  border:1px solid #ffffff30;
+  border-radius:12px;
+  padding:12px;
+  max-width:100%;
+}
+
+.letter{line-height:2.2;text-align:right;white-space:pre-line}
+.hidden{display:none!important}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:13px;
+  margin-top:20px;
+}
+
+.photo{
+  position:relative;
+  overflow:hidden;
+  border-radius:16px;
+  aspect-ratio:1/1;
+  background:#ffffff0b;
+}
+
+.photo img{width:100%;height:100%;object-fit:cover}
+
+.photo button{
+  position:absolute;
+  top:8px;
+  left:8px;
+  background:#0009;
+  color:white;
+  border-radius:50%;
+  width:30px;
+  height:30px;
+}
+
+.memory-list{display:grid;gap:14px;text-align:right}
+
+.memory{
+  background:#ffffff09;
+  border-right:3px solid var(--pink);
+  border-radius:12px;
+  padding:16px;
+}
+
+.memory small{color:var(--pink)}
+
+.reasons{
+  min-height:120px;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  line-height:2;
+  padding:20px;
+}
+
+textarea{
+  width:100%;
+  min-height:110px;
+  padding:14px;
+  background:#120b10;
+  color:white;
+  border:1px solid #ffffff30;
+  border-radius:12px;
+  font-family:inherit;
+}
+
+footer{text-align:center;padding:35px;color:var(--muted)}
+
+.heart-float{
+  position:fixed;
+  bottom:-30px;
+  pointer-events:none;
+  animation:floatUp 7s linear forwards;
+  z-index:0;
+  opacity:.5;
+}
+
+@keyframes floatUp{
+  to{transform:translateY(-110vh) rotate(35deg);opacity:0}
+}
+
+#toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#3a1c2b;
+  color:white;
+  padding:12px 22px;
+  border-radius:30px;
+  display:none;
+  z-index:30;
+}
+
+@media(max-width:600px){
+  nav{align-items:flex-start;gap:10px;flex-direction:column}
+  .navlinks{gap:10px}
+  .navlinks a{font-size:12px}
+  section{padding:55px 5%}
+  .counter{gap:6px}
+  .time{padding:12px 2px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">انتي الي ف القلب والباقي ابن كلب😘😉</div>
+  <div class="navlinks">
+    <a href="#home">الرئيسية</a>
+    <a href="#cards">الحكاية</a>
+    <a href="#counter">العداد</a>
+    <a href="#gallery">الصور</a>
+    <a href="#surprises">المفاجآت</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div>
+    <div class="heart">❤️</div>
+    <h1>في القلب <span class="pink">طول العمر</span></h1>
+    <p>إلى نور عيني ... انا لو فضلت ادور في الدنيا ده كلها مش هلاقي حد يهتم بيا ويحبني قدك ربنا يخليكي ليا يا أجمل حاجة في الدنيا كلها</p>
+    <button class="btn" onclick="goTo('cards')">ابدئي الحكاية</button>
+  </div>
+</header>
+
+<section id="cards">
+  <div class="container">
+    <h2>حكايتنا ❤️</h2>
+    <p class="sub">كل جزء هنا معمول علشان يحكي حكاية جميلة.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="emoji">💌</div>
+        <h3>أحلى كلام</h3>
+        <p>فيه جواب صغير مستنيكي.</p>
+        <button class="btn" onclick="goTo('secret')">افتحي الجواب</button>
+      </div>
+
+      <div class="card">
+        <div class="emoji">📸</div>
+        <h3>ذكرياتنا</h3>
+        <p>صور ولحظات تستاهل تفضل موجودة.</p>
+        <button class="btn" onclick="goTo('gallery')">شوفي الصور</button>
+      </div>
+
+      <div class="card">
+        <div class="emoji">🌹</div>
+        <h3>أجمل بداية</h3>
+        <p>كل حكاية حلوة ليها بداية.</p>
+        <button class="btn" onclick="goTo('beginning')">اقري البداية</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="beginning">
+  <div class="container">
+    <h2>أجمل بداية 🌹</h2>
+    <div class="panel">
+      <p class="letter">
+في حكايات بتبدأ بالصدفة وأحلى صدفة، وبتتحول لأجمل جزء في الأيام.
+مفيش بديات ولا نهايات انا هفضل احبك لغايت منبقا فبيت واحد ولحد الموت كمان🫶
+هفضل احبك واعشقكك طول ما فيا الروح يا روح قلبي ❤️
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="counter">
+  <div class="container">
+    <h2>عداد حكايتنا ⏳</h2>
+    <p class="sub">من أول ما بدأ الكلام لحد دلوقتي عمري ما هنسي اليوم ده خالص.</p>
+
+    <div class="panel">
+      <label for="startDate">تاريخ البداية:</label>
+      <br><br>
+
+      <input type="datetime-local" id="startDate">
+
+      <div class="counter">
+        <div class="time"><strong id="days">00</strong><span>يوم</span></div>
+        <div class="time"><strong id="hours">00</strong><span>ساعة</span></div>
+        <div class="time"><strong id="minutes">00</strong><span>دقيقة</span></div>
+        <div class="time"><strong id="seconds">00</strong><span>ثانية</span></div>
+      </div>
+
+      <p id="counterMessage" class="pink">العداد ده هيفضل شغال طول العمر إن شاء الله ❤️</p>
+    </div>
+  </div>
+</section>
+
+<section id="secret">
+  <div class="container">
+    <h2>الجواب السري 🔐</h2>
+    <p class="sub">فيه رسالة مخصوصة لنور.</p>
+
+    <div class="panel" id="lockScreen">
+      <div style="font-size:45px">🔒</div>
+      <h3>الجواب مقفول</h3>
+      <p>اكتبي الرمز علشان تفتحي الرسالة.</p>
+
+      <input type="text" id="secretInput" placeholder="اكتبي الرمز هنا">
+      <br><br>
+
+      <button class="btn" onclick="unlockLetter()">فتح الجواب ❤️</button>
+      <p id="lockError" style="color:#ff789f"></p>
+    </div>
+
+    <div class="panel hidden" id="letterBox">
+      <div style="font-size:45px">💌</div>
+      <h3 class="pink">إلى نور عيني</h3>
+
+      <div class="letter" id="letterText">
+يا نور...
+
+👸🎀
+أوقات أحاول أوصف لك مكانتك عندي لكن اكتشفت أن الكلام مهما طال ما يقدر يوصل لك حقيقة شعوري. 
+أنت مو مجرد شخص أحبه، أنت من أجمل الأشياء اللي صارت لي،
+ ومن الأشخاص اللي وجودهم يغير شكل اليوم كله. يمكن ما أقول لك كل مرة قد إيش وجودك يفرق معي،
+  لكن صدقني فيه تفاصيل كثيرة في يومي تذكرني فيك،
+   وفيه أشياء حلوة تصير وأول شخص أتمنى أشاركه إياها هو أنت.
+أحب عفويتك، أحب طريقتك بالكلام، أحب حتى أبسط الأشياء اللي تسويها من غير ما تنتبه لها.
+ أحب إنك صرت شخص أعرف أن مجرد الحديث معه قادر يغير مزاجي ويخلي يومي ألطف. ما أبيك تحس يوماً إنك شخص عادي في حياتي،
+  لأنك بالنسبة لي مختلف بطريقة ما تشبه أحد. وجودك له شعور خاص، وكلامك له مكان،
+   وغيابك يخليني أفتقد تفاصيل كنت أعتبرها بسيطة.
+   وأتمنى مهما مر عليك من أيام صعبة، ما تشك للحظة في قيمتك عندي. لا تحتاج تكون مثالي، 
+   ولا تحتاج تصنع السعادة، ولا تخفي تعبك عشان تبقى جميلاً في عيني.
+    أحبك كما أنت، بكل تفاصيلك، بكل حالاتك، وبكل الأشياء اللي يمكن ما يعرفها عنك أحد.
+ولو سألتني وش أتمنى لك؟ أتمنى لك أياماً تشبه قلبك، وفرحاً ما ينتهي،
+ وراحة ما يعكرها شيء.
+  وأتمنى أكون دائماً من الأشخاص اللي يضيفون لحياتك شيئاً جميلاً، 
+  مثل ما أضفت أنت لحياتي أشياء ما أعرف كيف أوصفها.
+وأخيراً، لا تنسى أن فيه قلباً يشوفك بطريقة مختلفة عن الجميع،
+ ويختارك في كل مرة، مو لأنك بلا عيوب، بل لأنك أنت، وهذا بحد ذاته يكفيني. ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <h2>ألبوم ذكرياتنا 📸</h2>
+    <p class="sub">ملناش صور مع بعض، بإذن الله يتملي صور.</p>
+
+    <div class="panel">
+      <input type="file" id="photoInput" accept="image/*" multiple>
+      <div class="gallery" id="galleryBox"></div>
+    </div>
+  </div>
+</section>
+
+<section id="memories">
+  <div class="container">
+    <h2>صندوق الذكريات 🕰️</h2>
+    <p class="sub">ضيفي ذكرى حلوة علشان تفضل موجودة على نفس الجهاز.</p>
+
+    <div class="panel">
+      <input id="memoryTitle" type="text" placeholder="عنوان الذكرى">
+      <br><br>
+
+      <textarea id="memoryText" placeholder="اكتبي تفاصيل الذكرى هنا..."></textarea>
+      <br><br>
+
+      <button class="btn" onclick="addMemory()">إضافة ذكرى</button>
+      <div class="memory-list" id="memoryList" style="margin-top:25px"></div>
+    </div>
+  </div>
+</section>
+
+<section id="surprises">
+  <div class="container">
+    <h2>صندوق المفاجآت 🎁</h2>
+    <p class="sub">كل ضغطة فيها رسالة مختلفة.</p>
+
+    <div class="panel">
+      <div class="reasons" id="surpriseText">مستعدة لمفاجأة صغيرة؟ ❤️</div>
+      <button class="btn" onclick="newSurprise()">افتحي مفاجأة 🎁</button>
+    </div>
+  </div>
+</section>
+
+<!-- <section id="reasons">
+  <div class="container">
+    <h2>100 سبب للابتسامة 🌸</h2>
+    <p class="sub">اختاري رقم، وشوفي رسالة حلوة.</p>
+
+    <div class="panel">
+      <div class="reasons" id="reasonText">كل رقم وراه كلمة حلوة ❤️</div>
+      <button class="btn" onclick="showReason()">سبب جديد للابتسامة</button>
+    </div>
+  </div>
+</section> -->
+
+<!-- مكان الأغنية: ضع ملف song.mp3 داخل فولدر music بجانب index.html -->
+<section id="music">
+  <div class="container">
+    <h2>موسيقى الحكاية 🎵</h2>
+    <p class="sub">الأغنية اللي بتفكرني بيكي يا نور ❤️</p>
+
+    <div class="panel">
+      <audio id="audioPlayer" controls loop preload="metadata" style="width:100%">
+        <source src="./music/song.mp3" type="audio/mpeg">
+        متصفحك لا يدعم تشغيل الصوت.
+      </audio>
+
+      <p class="pink" id="musicStatus">اضغطي تشغيل علشان تبدأ الأغنية ❤️</p>
+    </div>
+  </div>
+</section>
+
+<section id="smile">
+  <div class="container">
+    <h2>محتاجة ابتسامة؟ 😊</h2>
+
+    <div class="panel">
+      <p id="smileText">ابتسمي... يمكن يومك محتاج لحظة حلوة بس ❤️</p>
+      <button class="btn" onclick="makeSmile()">اضغطي هنا</button>
+    </div>
+  </div>
+</section>
+
+<!-- <footer>
+  <div style="font-size:30px">❤️</div>
+  <p>صُنع بكل الحب... إلى نور</p>
+  <p>في القلب طول العمر</p>
+</footer> -->
+
+<div id="toast"></div>
+
+<script>
+const SECRET_CODE = "2892026";
+
+function goTo(id){
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+// قفل الجواب
+function unlockLetter(){
+  const input = document.getElementById("secretInput").value.trim();
+  const error = document.getElementById("lockError");
+
+  if(input.toUpperCase() === SECRET_CODE){
+    document.getElementById("lockScreen").classList.add("hidden");
+    document.getElementById("letterBox").classList.remove("hidden");
+    error.textContent = "";
+  }else{
+    error.textContent = "والله مش عارفة الرمز، حاولي تاني يا أستاذة 😡🤬";
+  }
+}
+
+document.getElementById("secretInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter") unlockLetter();
+});
+
+// عداد الوقت
+const dateInput = document.getElementById("startDate");
+dateInput.value = localStorage.getItem("noorStartDate") || "";
+
+dateInput.addEventListener("change",()=>{
+  localStorage.setItem("noorStartDate",dateInput.value);
+  updateCounter();
+});
+
+function updateCounter(){
+  const start = new Date(dateInput.value).getTime();
+  const now = Date.now();
+
+  if(!dateInput.value || isNaN(start)){
+    document.getElementById("counterMessage").textContent =
+      "عمري ما انسا اليوم دهه";
+    return;
+  }
+
+  if(start > now){
+    document.getElementById("days").textContent="0";
+    document.getElementById("hours").textContent="00";
+    document.getElementById("minutes").textContent="00";
+    document.getElementById("seconds").textContent="00";
+    document.getElementById("counterMessage").textContent =
+      "تاريخ البداية لسه مجاش.";
+    return;
+  }
+
+  let total = Math.floor((now-start)/1000);
+  const days = Math.floor(total/86400);
+  total %= 86400;
+
+  const hours = Math.floor(total/3600);
+  total %= 3600;
+
+  const minutes = Math.floor(total/60);
+  const seconds = total%60;
+
+  document.getElementById("days").textContent=days;
+  document.getElementById("hours").textContent=String(hours).padStart(2,"0");
+  document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
+  document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
+}
+
+updateCounter();
+setInterval(updateCounter,1000);
+
+// ألبوم الصور
+const photoInput = document.getElementById("photoInput");
+const galleryBox = document.getElementById("galleryBox");
+let photoUrls = [];
+
+photoInput.addEventListener("change",()=>{
+  photoUrls.forEach(url=>URL.revokeObjectURL(url));
+  photoUrls=[];
+  galleryBox.innerHTML="";
+
+  [...photoInput.files].forEach(file=>{
+    if(!file.type.startsWith("image/")) return;
+
+    const url=URL.createObjectURL(file);
+    photoUrls.push(url);
+
+    const box=document.createElement("div");
+    box.className="photo";
+
+    const img=document.createElement("img");
+    img.src=url;
+    img.alt="ذكرى";
+
+    const remove=document.createElement("button");
+    remove.textContent="×";
+
+    remove.onclick=()=>{
+      box.remove();
+    };
+
+    box.append(img,remove);
+    galleryBox.appendChild(box);
+  });
+});
+
+// الذكريات
+let memories=JSON.parse(localStorage.getItem("noorMemories")||"[]");
+
+function renderMemories(){
+  const list=document.getElementById("memoryList");
+  list.innerHTML="";
+
+  memories.forEach((item,index)=>{
+    const box=document.createElement("div");
+    box.className="memory";
+
+    const title=document.createElement("h3");
+    title.textContent=item.title;
+
+    const body=document.createElement("p");
+    body.textContent=item.text;
+
+    const date=document.createElement("small");
+    date.textContent=item.date;
+
+    const remove=document.createElement("button");
+    remove.className="btn secondary";
+    remove.textContent="حذف";
+
+    remove.onclick=()=>{
+      memories.splice(index,1);
+      saveMemories();
+    };
+
+    box.append(title,body,date,document.createElement("br"),remove);
+    list.appendChild(box);
+  });
+}
+
+function saveMemories(){
+  localStorage.setItem("noorMemories",JSON.stringify(memories));
+  renderMemories();
+}
+
+function addMemory(){
+  const title=document.getElementById("memoryTitle").value.trim();
+  const text=document.getElementById("memoryText").value.trim();
+
+  if(!title || !text){
+    showToast("اكتبي عنوان الذكرى وتفاصيلها");
+    return;
+  }
+
+  memories.unshift({
+    title,
+    text,
+    date:new Date().toLocaleDateString("ar-EG")
+  });
+
+  saveMemories();
+
+  document.getElementById("memoryTitle").value="";
+  document.getElementById("memoryText").value="";
+
+  showToast("اتضافت الذكرى ❤️");
+}
+
+renderMemories();
+
+// المفاجآت
+const surprises=[
+"وجودك بيخلي اليوم له طعم بالمانجا ههه 😉❤️",
+"عاوزك تفضلي فرحانة كل يوم وطول العمر ❤️🌸",
+"نفسي مش تبطلي نكد 😊❤️",
+"خليكي عارفة إني دايمًا فخور بيكي 🤍",
+"هفضل دايمًا أتمنى لك كل خير 😘",
+"فيه لحظات بسيطة بتفضل في القلب وانتي من أجملها ❤️🤍",
+"أتمنى الضحكة متفارقش وشك 😊",
+"أتمنى كل أيامك تكون مليانة فرحة ❤️"
+];
+
+function newSurprise(){
+  document.getElementById("surpriseText").textContent=
+    surprises[Math.floor(Math.random()*surprises.length)];
+}
+
+// 100 سبب للابتسامة
+// const reasons=[
+// "عشان وجودك لوحده بيخلّي الدنيا أحلى1.",
+// "عشان ضحكتك أجمل صوت ممكن أسمعه.",
+// "عشان إنتي مختلفة عن كل الناس.",
+// "",
+// "",
+// "",
+// "",
+// "",
+// "",
+// "",
+// "",
+
+
+// ];
+
+// for(let i=reasons.length;i<100;i++){
+//   reasons.push((i+1)+" للابتسامة:  ❤️");
+// }
+
+// let lastReason=-1;
+
+// function showReason(){
+//   let index;
+
+//   do{
+//     index=Math.floor(Math.random()*reasons.length);
+//   }while(index===lastReason);
+
+//   lastReason=index;
+
+//   document.getElementById("reasonText").textContent=
+//     (index+1)+" - "+reasons[index];
+// }
+
+// الموسيقى
+const audioPlayer = document.getElementById("audioPlayer");
+
+audioPlayer.volume = 0.5;
+
+audioPlayer.addEventListener("play",()=>{
+  document.getElementById("musicStatus").textContent="الأغنية شغالة ❤️🎶";
+});
+
+audioPlayer.addEventListener("pause",()=>{
+  document.getElementById("musicStatus").textContent="الموسيقى متوقفة";
+});
+
+audioPlayer.addEventListener("error",()=>{
+  document.getElementById("musicStatus").textContent=
+    "مش لاقي ملف الأغنية. اتأكد من مكانه واسمه.";
+});
+
+// زر الابتسامة
+const smileMessages=[
+"اضحكي، ضحكتك فيها أمل ❤️",
+"خلي بالك من نفسك، إنتِ مهمة 🌷",
+"يومي أحلى بوجود ضحكتك.",
+"متنسيش إن كل حاجة حلوة بتبدأ بابتسامة.",
+"عشان وجودك لوحده بيخلّي الدنيا أحلى.",
+"عشان ضحكتك أجمل صوت ممكن أسمعه.",
+"عشان إنتي مختلفة عن كل الناس",
+"عشان ليكي مكانة محدش يقدر ياخدها.",
+"عشان كلامك بيحسّن يومي.",
+"عشان عيونك فيها حكايات.",
+"عشان إنتي أجمل صدفة في حياتي.",
+"عشان وجودك نعمة.",
+"عشان بحب تفاصيلك الصغيرة.",
+"عشان إنتي تستاهلي كل حاجة حلوة.",
+"واكبر حاجه اني بحبككككك",
+];
+
+function makeSmile(){
+  document.getElementById("smileText").textContent=
+    smileMessages[Math.floor(Math.random()*smileMessages.length)];
+}
+
+// القلوب المتحركة
+function createHeart(){
+  const heart=document.createElement("div");
+
+  heart.className="heart-float";
+  heart.textContent=["❤️","💗","💕","💖"][Math.floor(Math.random()*4)];
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(14+Math.random()*20)+"px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),7000);
+}
+
+setInterval(createHeart,1200);
+
+// رسالة صغيرة
+function showToast(message){
+  const toast=document.getElementById("toast");
+
+  toast.textContent=message;
+  toast.style.display="block";
+
+  setTimeout(()=>toast.style.display="none",2500);
+}
+</script>
+
+</body>
+</html>
